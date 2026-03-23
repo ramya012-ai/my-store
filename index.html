@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Store</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ================= LOGIN PAGE ================= -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <h2>Login</h2>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <p id="loginError"></p>
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <div id="navbar">
+        <h1>My Store</h1>
+
+        <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+
+        <select id="categoryFilter" onchange="filterProducts()">
+            <option value="all">All</option>
+            <option value="Grocery">Grocery</option>
+            <option value="Juice">Juice</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Biscuits">Biscuits</option>
+            <option value="Beauty">Beauty</option>
+            <option value="Appliances">Appliances</option>
+            <option value="Phones">Phones</option>
+            <option value="Men">Men</option>
+            <option value="Women">Women</option>
+            <option value="Jewellery">Jewellery</option>
+            <option value="Gadgets">Gadgets</option>
+        </select>
+
+        <button onclick="toggleCart()">Cart 🛒</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <!-- ================= STORE PAGE ================= -->
+    <div id="storePage" class="page">
+        <div id="productContainer"></div>
+    </div>
+
+    <!-- ================= CART PANEL ================= -->
+    <div id="cartPanel">
+        <h2>Your Cart</h2>
+        <div id="cartItems"></div>
+        <h3>Total: ₹<span id="totalPrice">0</span></h3>
+        <button onclick="goToCheckout()">Checkout</button>
+    </div>
+
+    <!-- ================= CHECKOUT PAGE ================= -->
+    <div id="checkoutPage" class="page">
+        <div class="checkout-container">
+            <h2>Payment</h2>
+
+            <input type="text" placeholder="Card Number">
+            <input type="text" placeholder="Expiry Date">
+            <input type="text" placeholder="CVV">
+
+            <h3>Total: ₹<span id="checkoutTotal"></span></h3>
+
+            <button onclick="payNow()">Pay Now</button>
+            <p id="paymentMessage"></p>
+
+            <button onclick="backToStore()">Back</button>
+        </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <p>© 2026 E-Commerce Website</p>
+    </footer>
+
+    <!-- ================= SCRIPT ================= -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
